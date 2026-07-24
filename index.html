@@ -44,6 +44,8 @@
 }
 </script>
 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4145026914264633" crossorigin="anonymous"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -268,7 +270,9 @@
   .gem-chip.blind .chip-label { display: none; }
   .gem-chip.blind.revealed .mystery-icon { display: none; }
   .gem-chip.blind.revealed .chip-label {
-    display: block; font-size: 0.72rem; text-align: center; padding: 0 6px; color: var(--white);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    overflow: hidden; word-break: break-word;
+    font-size: 0.72rem; text-align: center; padding: 0 6px; color: var(--white);
   }
   .gem-chip.blind.locked { cursor: not-allowed; }
 
@@ -439,7 +443,7 @@
   <div class="setup-controls" id="setupControls">
     <div class="input-card">
       <div class="input-row">
-        <input type="text" id="optionInput" placeholder="Type an option and press Enter" maxlength="40">
+        <input type="text" id="optionInput" placeholder="Type an option and press Enter">
         <button id="addBtn">Add</button>
       </div>
       <div class="presets-row">
