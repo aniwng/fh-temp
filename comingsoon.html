@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairy Hammer — Coming soon.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #F4EEFC;
+    --lavender-deep: #E5D6FA;
+    --bubblegum: #FFB8D9;
+    --mint: #B9F3E4;
+    --butter: #FFE7A0;
+    --plum: #4A3B63;
+    --plum-soft: #7A6A99;
+    --glow: #C9A6FF;
+    --white: #FFFDFB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--lavender);
+    color: var(--plum);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ambient sparkle field */
+  .sparkle-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .ambient-sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--glow);
+    border-radius: 50%;
+    opacity: 0.35;
+    animation: drift 14s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+    50% { transform: translateY(-40px) scale(1.4); opacity: 0.5; }
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+  }
+
+  .logo {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-mark {
+    font-size: 1.3rem;
+  }
+
+  nav a {
+    color: var(--plum-soft);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-left: 28px;
+    transition: color 0.2s ease;
+  }
+  nav a:hover { color: var(--plum); }
+
+  .nav-links { display: flex; align-items: center; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 5;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 6vw 80px;
+  }
+
+  h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+
+  h1 .accent {
+    background: linear-gradient(100deg, var(--bubblegum), var(--glow) 60%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subhead {
+    margin-top: 24px;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--plum-soft);
+    max-width: 46ch;
+    font-weight: 500;
+  }
+
+  /* INTERACTIVE SIGNATURE — the anvil */
+  .smash-zone {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+  }
+
+  .anvil-stage {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .gem {
+    width: 128px;
+    height: 128px;
+    background: linear-gradient(150deg, var(--mint), var(--lavender-deep) 70%);
+    border-radius: 32px;
+    box-shadow: 0 18px 40px -12px rgba(122, 106, 153, 0.35), inset 0 2px 0 rgba(255,255,255,0.6);
+    transform: rotate(45deg);
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s ease, opacity 0.25s ease;
+  }
+
+  .gem::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border-radius: 20px;
+    background: linear-gradient(150deg, rgba(255,255,255,0.55), transparent 60%);
+  }
+
+  .anvil-stage:hover .gem { transform: rotate(45deg) scale(1.05); }
+
+  .gem.cracked {
+    animation: crackShake 0.4s ease;
+  }
+  .gem.hidden-gem { opacity: 0; transform: rotate(45deg) scale(0.3); }
+
+  @keyframes crackShake {
+    0%, 100% { transform: rotate(45deg) translate(0,0); }
+    20% { transform: rotate(45deg) translate(-6px, 2px); }
+    40% { transform: rotate(45deg) translate(6px, -2px); }
+    60% { transform: rotate(45deg) translate(-4px, 0); }
+    80% { transform: rotate(45deg) translate(4px, 0); }
+  }
+
+  .hammer {
+    position: absolute;
+    font-size: 5.2rem;
+    transform-origin: 70% 85%;
+    transform: rotate(-52deg) translate(30px, -30px);
+    transition: transform 0.55s cubic-bezier(.22,1,.36,1);
+    filter: drop-shadow(0 10px 14px rgba(122,106,153,0.3));
+  }
+
+  .anvil-stage.swing .hammer {
+    animation: swingHit 0.45s cubic-bezier(.5,0,.5,1);
+  }
+
+  @keyframes swingHit {
+    0% { transform: rotate(-52deg) translate(30px, -30px); }
+    55% { transform: rotate(18deg) translate(-6px, 10px); }
+    75% { transform: rotate(4deg) translate(-2px, 4px); }
+    100% { transform: rotate(-52deg) translate(30px, -30px); }
+  }
+
+  .shard {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 5;
+    padding: 100px 6vw;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  a:focus-visible, button:focus-visible, .anvil-stage:focus-visible {
+    outline: 3px solid var(--plum);
+    outline-offset: 3px;
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4145026914264633"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sparkle-field" id="sparkleField"></div>
+
+<section class="hero">
+  <h1><span class="accent">Fairy Hammer</span></h1>
+  <p class="subhead">Coming soon.</p>
+
+  <div class="smash-zone">
+    <div class="anvil-stage" id="anvilStage" role="button" tabindex="0" aria-label="Tap to smash the gem">
+      <div class="gem" id="gem"></div>
+      <div class="hammer" id="hammer">🔨</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ambient background sparkles
+  const field = document.getElementById('sparkleField');
+  const colors = ['#FFB8D9', '#B9F3E4', '#FFE7A0', '#C9A6FF'];
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement('div');
+    s.className = 'ambient-sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.background = colors[Math.floor(Math.random() * colors.length)];
+    s.style.animationDelay = (Math.random() * 10) + 's';
+    s.style.animationDuration = (10 + Math.random() * 8) + 's';
+    field.appendChild(s);
+  }
+
+  // signature interaction: smash the gem
+  const stage = document.getElementById('anvilStage');
+  const gem = document.getElementById('gem');
+  const hammer = document.getElementById('hammer');
+  const promptText = document.getElementById('promptText');
+  const revealText = document.getElementById('revealText');
+  let hits = 0;
+  const maxHits = 3;
+
+  function spawnShards() {
+    const rect = stage.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const shard = document.createElement('div');
+      shard.className = 'shard';
+      shard.style.background = colors[Math.floor(Math.random() * colors.length)];
+      stage.appendChild(shard);
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * 90;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 20;
+      shard.animate([
+        { transform: 'translate(-50%,-50%) scale(0.6)', opacity: 1 },
+        { transform: `translate(${dx - 5}px, ${dy - 5}px) scale(1) rotate(${Math.random()*180}deg)`, opacity: 0 }
+      ], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.4,1)' });
+      setTimeout(() => shard.remove(), 1100);
+    }
+  }
+
+  function smash() {
+    stage.classList.remove('swing');
+    void stage.offsetWidth;
+    stage.classList.add('swing');
+
+    setTimeout(() => {
+      gem.classList.add('cracked');
+      spawnShards();
+      hits++;
+
+      if (hits === 1) {
+        promptText.textContent = 'again?';
+      } else if (hits === 2) {
+        promptText.textContent = 'one more...';
+      } else if (hits >= maxHits) {
+        gem.classList.add('hidden-gem');
+        promptText.style.opacity = '0';
+        revealText.classList.add('show');
+      }
+
+      setTimeout(() => gem.classList.remove('cracked'), 400);
+    }, 250);
+  }
+
+  stage.addEventListener('click', smash);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); smash(); }
+  });
+
+</script>
+
+</body>
+</html>
